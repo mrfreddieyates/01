@@ -1,10 +1,10 @@
 # Daily social strategy quiz
 
-A multiple-choice quiz on social media strategy with three rounds of four questions a day (morning, 1 PM, 7 PM). Questions cover how to set up and run systems, and the best use cases for tools and tactics.
+A multiple-choice quiz on social media strategy with three rounds of six questions a day (morning, 1 PM, 7 PM). Questions cover how to set up and run systems, and the best use cases for tools and tactics.
 
 ## Features
 
-- 64 built-in questions that loop every 3 days, plus a **Learn more** button that adds 16 more days of new questions each time you press it
+- Each round is six fresh questions written by Claude when you start it. The 64 built-in questions (and the **Learn more** button) are the backup when Claude isn't available
 - Suggested follow-up questions under every question, plus a box to ask your own
 - Simple lessons for each question you ask, covering what it is, how to set it up and when to use it, saved in a lessons list
 - Lesson questions come back in later rounds on a spaced-review schedule

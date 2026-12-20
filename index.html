@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily social strategy quiz</title>
-<meta name="claude:search" content="A multiple-choice quiz with three four-question rounds a day on social media strategy. Two questions test how to set up and run systems such as tracking, ads audiences, scheduling and workflows, and two test the best use cases for platform features and tactics. Questions, options and explanations can be read aloud, answers play a short sound, a Learn more button adds 16 more days of new questions, each answer shows an explanation, Under each question you can ask your own question or tap a suggested one to get a simple lesson on what it is, how to set it up and when to use it, and those lessons turn into future quiz questions. The page keeps a score and daily streak. Like a flashcard or trivia drill for marketers.">
+<meta name="claude:search" content="A multiple-choice quiz with three six-question rounds a day on social media strategy, freshly written each round. Half the questions test how to set up and run systems such as tracking, ads audiences, scheduling and workflows, and half test the best use cases for platform features and tactics. Questions, options and explanations can be read aloud, answers play a short sound, a Learn more button adds 16 more days of new questions, each answer shows an explanation, Under each question you can ask your own question or tap a suggested one to get a simple lesson on what it is, how to set it up and when to use it, and those lessons turn into future quiz questions. The page keeps a score and daily streak. Like a flashcard or trivia drill for marketers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -58,6 +58,7 @@ button:focus-visible{outline:3px solid var(--brickT);outline-offset:2px}
 .say{min-height:36px;padding:0 12px;font-size:14px;margin-left:auto}
 .say.on{border-color:var(--brickT);color:var(--brickT)}
 .meta{align-items:center}
+.learn[hidden]{display:none}.start p{margin:0 0 14px}.startb{background:var(--brick);color:#fff;border:0;padding:0 22px;font-weight:700;font-size:17px}.startb:disabled{opacity:.7}
 .learn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 20px}
 #learn{background:var(--brick);color:#fff;border:0;padding:0 18px;font-weight:700}
 #learn:disabled{opacity:.6;cursor:default}
@@ -95,7 +96,7 @@ footer{font-size:13px;color:var(--muted);padding-top:0}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div><h1>Daily social strategy quiz</h1><p>Three rounds a day, morning, 1 PM and 7 PM, each with four questions: two on setting up and running systems, two on the best use case for a tool or tactic. Questions loop every <span id="cyc">3</span> days. Press Learn more to add 16 more days of new questions.</p></div>
+  <div><h1>Daily social strategy quiz</h1><p>Three rounds a day, morning, 1 PM and 7 PM. Each round has six fresh questions, written for you when you start it: three on setting up and running systems, three on the best use case for a tool or tactic.</p></div>
   <div class="stats">
     <div class="stat"><b class="hot" id="streak">0</b><span>day streak</span></div>
     <div class="stat"><b id="acc">–</b><span>all-time correct</span></div>
@@ -105,7 +106,7 @@ footer{font-size:13px;color:var(--muted);padding-top:0}
   <nav><button class="nb" id="prev" aria-label="Previous day">← Earlier</button><strong id="day"></strong><button class="nb" id="today">Today</button><button class="nb" id="next" aria-label="Next day">Later →</button></nav>
   <div class="rounds" id="rounds" role="tablist"></div>
   <div class="aud"><button id="readAll" type="button">▶ Read today's quiz aloud</button><button id="auto" type="button" aria-pressed="false">Read explanations after I answer</button><button id="snd" type="button" aria-pressed="true">Answer sounds on</button><button id="stop" type="button">■ Stop</button><span id="vstat" role="status"></span></div>
-  <div class="learn"><button id="learn" type="button">Learn more: add 16 days</button><span id="lstat" role="status">Questions loop every 3 days.</span></div>
+  <div class="learn" id="learnRow"><button id="learn" type="button">Learn more: add 16 days</button><span id="lstat" role="status">Questions loop every 3 days.</span><span id="cyc" hidden>3</span></div>
   <div id="quiz"></div>
   <div id="result"></div>
   <section id="lib"></section>
@@ -252,14 +253,15 @@ try{Object.assign(cfg,JSON.parse(localStorage.getItem("smq-cfg"))||{})}catch(e){
 const pool=()=>BUILT.concat(cfg.extra);
 const m=(x,L)=>((x%L)+L)%L;
 const ROUNDS=[{n:"Morning",h:0,l:"Open now"},{n:"Afternoon",h:13,l:"Opens at 1 PM"},{n:"Evening",h:19,l:"Opens at 7 PM"}];
-const pick=(d,r)=>{const d0=dayNum(d),P=Math.min(cfg.P*3,pool().length),s=m((d0-cfg.start)*3+r,P);return pool()[s].map((q,i)=>mix(q,(d0*3+r)*4+i+1000))};
+const pick=(d,r)=>{const d0=dayNum(d),all=pool().flat(),S=all.filter(q=>q.k==="Setup"),U=all.filter(q=>q.k!=="Setup"),s=m((d0-cfg.start)*3+r,cfg.P*3),out=[];
+  for(let j=0;j<3;j++){out.push(S[(s*3+j)%S.length],U[(s*3+j)%U.length])}return out.map((q,i)=>mix(q,(d0*3+r)*6+i+1000))};
 const rk=(d,r)=>r?key(d)+"-r"+(r+1):key(d);
 const qsFor=(d,r)=>store.days[rk(d,r)]?.qs||pick(d,r);
 let view=today(),vr=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 function stats(){
-  let r=0,t=0;for(const k in store.days){const a=store.days[k];if(a.done){r+=a.score;t+=4}}
+  let r=0,t=0;for(const k in store.days){const a=store.days[k];if(a.done){r+=a.score;t+=(a.qs||a.ans||[1,1,1,1]).length}}
   $("acc").textContent=t?Math.round(100*r/t)+"%":"–";
   const any=d=>[0,1,2].some(r=>store.days[rk(d,r)]?.done);
   let s=0,d=today();if(!any(d))d.setDate(d.getDate()-1);
@@ -271,26 +273,28 @@ function bestRound(){let b=0;for(let r=0;r<3;r++)if(isOpen(view,r)){b=r;if(!stor
 function render(){
   if(!isOpen(view,vr))vr=bestRound();
   $("rounds").innerHTML=ROUNDS.map((R,r)=>{const rec=store.days[rk(view,r)],open=isOpen(view,r);
-    return `<button type="button" role="tab" data-r="${r}" aria-selected="${r===vr}" ${open?"":"disabled"}>${R.n}<small>${!open?R.l:rec?.done?rec.score+"/4 done":rec?.ans?.some(x=>x!==null&&x!==undefined)?"In progress":"Ready"}</small></button>`}).join("");
-  initRound(view,vr);
-  const k=rk(view,vr),qs=qsFor(view,vr),rec=store.days[k]||{ans:[null,null,null,null]};
+    return `<button type="button" role="tab" data-r="${r}" aria-selected="${r===vr}" ${open?"":"disabled"}>${R.n}<small>${!open?R.l:rec?.done?rec.score+"/"+(rec.qs||rec.ans).length+" done":rec?.ans?.some(x=>x!==null&&x!==undefined)?"In progress":"Ready"}</small></button>`}).join("");
+  const k=rk(view,vr);
+  if(!store.days[k]){$("quiz").innerHTML=`<section class="q start"><h2>${ROUNDS[vr].n} round</h2><p>${starting[k]?esc(starting[k]):"Six fresh questions, three on setting up systems and three on the best use cases. Up to two may be review questions from your lessons."}</p><button class="startb" id="startR" type="button" ${starting[k]?"disabled":""}>${starting[k]?"Writing your questions...":"Start this round"}</button></section>`;$("result").innerHTML="";renderLib();stats();return}
+  const qs=qsFor(view,vr),rec=store.days[k];
   const isToday=k===key(today());
   $("day").textContent=isToday?"Today, "+view.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}):view.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   $("next").disabled=isToday;$("today").disabled=isToday;
   $("quiz").innerHTML=qs.map((q,i)=>{const a=rec.ans[i],has=a!==null&&a!==undefined;
-    return `<section class="q"><div class="meta"><span>Question ${i+1} of 4</span><span class="tag">${q.k}</span><span>${esc(q.t)}</span><button class="say" type="button" data-say="${i}" aria-label="Read question ${i+1} aloud">▶ Listen</button></div><h2>${esc(q.q)}</h2><div class="opts">${q.o.map((o,j)=>`<button class="opt${has&&j===q.a?" right":""}${has&&j===a&&a!==q.a?" wrong":""}" data-q="${i}" data-o="${j}" ${has?"disabled":""}><i>${"ABCD"[j]}</i><span>${esc(o)}</span></button>`).join("")}</div>${has?`<p class="why"><b class="${a===q.a?"":"no"}">${a===q.a?"Correct.":"Not quite. The answer is "+"ABCD"[q.a]+"."}</b> ${esc(q.e)}</p>`:""}${askHTML(k+":"+i,has?q.f:null)}</section>`}).join("");
-  if(rec.done){const msg=["Review the explanations and try again tomorrow.","A start. Read the explanations above.","Halfway there.","Strong work.","Perfect score."][rec.score];
-    $("result").innerHTML=`<div class="done"><div><b>${rec.score}/4</b></div><p>${msg} ${vr<2?"Next round opens at "+(vr?"7 PM":"1 PM")+".":"Three new rounds tomorrow."}</p><button class="reset" id="retry">Retake this round</button></div>`;
+    return `<section class="q"><div class="meta"><span>Question ${i+1} of ${qs.length}</span><span class="tag">${q.k}</span><span>${esc(q.t)}</span><button class="say" type="button" data-say="${i}" aria-label="Read question ${i+1} aloud">▶ Listen</button></div><h2>${esc(q.q)}</h2><div class="opts">${q.o.map((o,j)=>`<button class="opt${has&&j===q.a?" right":""}${has&&j===a&&a!==q.a?" wrong":""}" data-q="${i}" data-o="${j}" ${has?"disabled":""}><i>${"ABCD"[j]}</i><span>${esc(o)}</span></button>`).join("")}</div>${has?`<p class="why"><b class="${a===q.a?"":"no"}">${a===q.a?"Correct.":"Not quite. The answer is "+"ABCD"[q.a]+"."}</b> ${esc(q.e)}</p>`:""}${askHTML(k+":"+i,has?q.f:null)}</section>`}).join("");
+  if(rec.done){const n=qs.length,f=rec.score/n,msg=f===1?"Perfect score.":f>=.75?"Strong work.":f>=.5?"Halfway there.":f>0?"A start. Read the explanations above.":"Review the explanations and try again next round.";
+    $("result").innerHTML=`<div class="done"><div><b>${rec.score}/${qs.length}</b></div><p>${msg} ${vr<2?"Next round opens at "+(vr?"7 PM":"1 PM")+".":"Three new rounds tomorrow."}</p><button class="reset" id="retry">Retake this round</button></div>`;
   }else $("result").innerHTML="";
   renderLib();stats();
 }
-$("quiz").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){ask(c.dataset.ask,c.dataset.src);return}
+$("quiz").addEventListener("click",e=>{if(e.target.closest("#startR")){startRound(new Date(view),vr);return}
+  const c=e.target.closest(".chip");if(c){ask(c.dataset.ask,c.dataset.src);return}
   const ls=e.target.closest("[data-lesson]");if(ls){const l=lessons.find(x=>x.id===ls.dataset.lesson);if(l)speak(lessonText(l));return}
   const s=e.target.closest(".say");if(s){const i=+s.dataset.say,q=qsFor(view,vr)[i],a=(store.days[rk(view,vr)]||{ans:[]}).ans[i];
     const parts=qText(q,i);if(a!==null&&a!==undefined)parts.push((a===q.a?"You got it right. ":"The answer is "+"ABCD"[q.a]+". ")+q.e);speak(parts);return}
   const b=e.target.closest(".opt");if(!b||b.disabled)return;
   const k=rk(view,vr),i=+b.dataset.q,o=+b.dataset.o,qs=qsFor(view,vr);
-  const rec=store.days[k]||(store.days[k]={ans:[null,null,null,null]});rec.qs=rec.qs||qs;
+  const rec=store.days[k];if(!rec)return;rec.qs=rec.qs||qs;
   if(rec.ans[i]!==null&&rec.ans[i]!==undefined)return;rec.ans[i]=o;
   if(rec.ans.every(x=>x!==null&&x!==undefined)){rec.done=true;rec.score=rec.ans.filter((x,j)=>x===qs[j].a).length}
   save();render();
@@ -298,12 +302,12 @@ $("quiz").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){a
   {const q=qs[i];tone(o===q.a);if(prefs.auto)speak([(o===q.a?"Correct. ":"Not quite. The answer is "+"ABCD"[q.a]+". ")+q.e]);else hush()}
   if(rec.done)$("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
 });
-$("result").addEventListener("click",e=>{if(e.target.id==="retry"){delete store.days[rk(view,vr)];save();render();scrollTo({top:0})}});
+$("result").addEventListener("click",e=>{if(e.target.id==="retry"){const rc=store.days[rk(view,vr)];if(rc){rc.ans=(rc.qs||rc.ans).map(()=>null);rc.done=false;delete rc.score}save();render();scrollTo({top:0})}});
 const syncP=()=>{$("auto").setAttribute("aria-pressed",prefs.auto);$("snd").setAttribute("aria-pressed",prefs.snd);$("snd").textContent=prefs.snd?"Answer sounds on":"Answer sounds off"};
 $("auto").addEventListener("click",()=>{prefs.auto=!prefs.auto;savePrefs();syncP()});
 $("snd").addEventListener("click",()=>{prefs.snd=!prefs.snd;savePrefs();syncP()});
 $("stop").addEventListener("click",hush);
-$("readAll").addEventListener("click",()=>speak(qsFor(view,vr).flatMap(qText)));
+$("readAll").addEventListener("click",()=>{const rec=store.days[rk(view,vr)];if(rec&&rec.qs)speak(rec.qs.flatMap(qText));else speak(["Press Start this round first."])});
 syncP();
 $("rounds").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;vr=+b.dataset.r;hush();render()});
 $("prev").addEventListener("click",()=>{view.setDate(view.getDate()-1);vr=0;render()});
@@ -335,11 +339,24 @@ const lessonText=l=>[l.title+".","What it is. "+l.what,"How to set it up.",...(l
 const saveLessonsLocal=()=>{try{localStorage.setItem("smq-lessons",JSON.stringify(lessons))}catch(e){}};
 async function saveLesson(l){l.upd=Date.now();saveLessonsLocal();
   if(DB&&UID){try{await DB.doc("data/users/"+UID+"/lists/lessons/"+l.id).set({j:JSON.stringify(l),created:l.created,ask:String(l.ask).slice(0,500)})}catch(e){}}}
-function initRound(d,r){const k=rk(d,r);if(store.days[k]||key(d)!==key(today())||!isOpen(d,r))return;
-  const td=dayNum(today()),qs=pick(d,r);
+const starting={};
+function recentQs(){const out=[];for(const k in store.days){for(const q of store.days[k].qs||[])out.push(q.q)}return out.slice(-150)}
+const FOCUS=["Instagram","TikTok","LinkedIn","YouTube","Pinterest","Facebook","X and Threads","Meta ads","TikTok ads","LinkedIn ads","analytics and GA4","UTM tracking","scheduling tools like Metricool","content planning","community management","influencer marketing","UGC","DM automation","social listening","reporting","A/B testing","short-form video","email and social","local business marketing","brand building","crisis management"];
+async function freshRound(){const fx=FOCUS.slice().sort(()=>Math.random()-.5).slice(0,3);
+  const prompt="You write a multiple-choice quiz round for someone learning social media marketing. Write exactly 6 new questions in this order: Setup, Use case, Setup, Use case, Setup, Use case. Setup questions test how to set up, configure and run social media systems and tools. Use case questions test the best possible use of a platform, feature, format or tactic, often as a short scenario. Lean toward these areas this time: "+fx.join(", ")+". Each question has 4 short options with exactly one clearly correct answer, plausible wrong answers, a one or two sentence explanation, and 2 short follow-up questions a learner might ask next. Avoid anything likely to be out of date. Do not repeat or closely rephrase any of these earlier questions:\n- "+recentQs().concat(SETUP.map(q=>q.q),USE.map(q=>q.q)).join("\n- ")+"\n\nReturn only JSON: an array of 6 objects {\"k\":\"Setup\" or \"Use case\",\"t\":short topic like \"Instagram\" or \"Tracking\",\"q\":question,\"o\":[4 options],\"a\":index 0-3 of the correct option,\"e\":explanation,\"f\":[2 follow-up questions]}.";
+  const r=await SAMPLE.json(prompt,{modelTier:"default"});
+  const ok=(Array.isArray(r)?r:[]).filter(valid).slice(0,6).map((q,i)=>({k:i%2?"Use case":"Setup",t:String(q.t||"Strategy"),q:q.q,o:q.o,a:q.a,e:q.e,f:(Array.isArray(q.f)?q.f:[]).map(String).slice(0,3)}));
+  if(ok.length<6)throw new Error("short");return ok}
+async function startRound(d,r){const k=rk(d,r);if(store.days[k]||starting[k])return;
+  let qs=null;
+  if(SAMPLE){starting[k]="Claude is writing six fresh questions for you. This takes about 20 seconds.";render();
+    try{qs=await freshRound()}catch(e){starting[k]=e&&e.code==="rate_limited"?"Too many requests just now, so this round uses questions from the built-in set.":"Couldn't write fresh questions this time, so this round uses questions from the built-in set.";render();await new Promise(z=>setTimeout(z,1500))}}
+  delete starting[k];if(store.days[k])return;initRound(d,r,qs||pick(d,r));render()}
+function initRound(d,r,qs){const k=rk(d,r);
+  const td=dayNum(today());
   const due=lessons.flatMap(l=>(l.qs||[]).map((q,i)=>({l,i,q}))).filter(x=>x.q.due<=td&&x.q.last!==td).sort((a,b)=>a.q.due-b.q.due).slice(0,2);
-  [3,1].forEach((pos,j)=>{const x=due[j];if(!x)return;qs[pos]=mix({...x.q,k:"Your question",f:x.l.f,pid:x.l.id+":"+x.i},(td*3+r)*4+pos+5000);x.q.last=td;saveLesson(x.l)});
-  store.days[k]={ans:[null,null,null,null],qs};save()}
+  [5,3].forEach((pos,j)=>{const x=due[j];if(!x)return;qs[pos]=mix({...x.q,k:"Your question",f:x.l.f,pid:x.l.id+":"+x.i},(td*3+r)*6+pos+5000);x.q.last=td;saveLesson(x.l)});
+  store.days[k]={ans:qs.map(()=>null),qs};save()}
 function grade(pid,ok){const [lid,i]=pid.split(":");const l=lessons.find(x=>x.id===lid);const q=l&&l.qs&&l.qs[+i];if(!q)return;
   const td=dayNum(today());q.box=ok?Math.min((q.box||0)+1,5):0;q.due=td+[1,3,7,14,30,60][q.box];saveLesson(l)}
 async function ask(text,src){text=String(text||"").trim();if(!text)return;
@@ -399,7 +416,7 @@ $("learn").addEventListener("click",async()=>{
 if(!store.cfgInit){cfg.start=cfg.start||dayNum(today());store.cfgInit=1;save();saveCfg()}
 vr=bestRound();showCfg();render();
 (async()=>{
-  try{SAMPLE=await window.claude?.use?.("sample");if(SAMPLE){try{WEB=!!(await SAMPLE.limits())?.webSearch}catch(e){}}}catch(e){}
+  try{SAMPLE=await window.claude?.use?.("sample");if(SAMPLE){$("learnRow").hidden=true}if(SAMPLE){try{WEB=!!(await SAMPLE.limits())?.webSearch}catch(e){}}}catch(e){}
   try{const [db,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
     if(db&&u){UID=await u.id();DB=db;const s=await DB.doc("data/users/"+UID+"/quizcfg").get();
       if(s.exists){const v=s.data();const ex=JSON.parse(v.extra||"[]");if(v.P>=cfg.P||ex.length>=cfg.extra.length){cfg={P:v.P,start:v.start,extra:ex};try{localStorage.setItem("smq-cfg",JSON.stringify(cfg))}catch(e){}showCfg();render()}}
