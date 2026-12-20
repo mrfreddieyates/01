@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily social strategy quiz</title>
+<meta name="claude:search" content="A multiple-choice quiz with three four-question rounds a day on social media strategy. Two questions test how to set up and run systems such as tracking, ads audiences, scheduling and workflows, and two test the best use cases for platform features and tactics. Questions, options and explanations can be read aloud, answers play a short sound, a Learn more button adds 16 more days of new questions, each answer shows an explanation, Under each question you can ask your own question or tap a suggested one to get a simple lesson on what it is, how to set it up and when to use it, and those lessons turn into future quiz questions. The page keeps a score and daily streak. Like a flashcard or trivia drill for marketers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f1eee9);--panel:light-dark(#fff,#221f1c);
+--line:light-dark(#cfcac2,#3a3530);--muted:light-dark(#5c5650,#b3ada5);--brick:#c8371e;--brickT:light-dark(#c8371e,#ff7a5f);
+--ok:light-dark(#1f6b3a,#7fd49a);--okbg:light-dark(#e3f1e7,#1c2e22);--badbg:light-dark(#f8e2dd,#3a201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+header.band{background:#141210;color:#f1eee9;padding-bottom:28px}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;color:#cfc9c1;max-width:52ch}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font-size:34px;line-height:1;font-weight:800}
+.stat b.hot{color:#ff7a5f}
+.stat span{font-size:13px;color:#cfc9c1}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+nav strong{font-size:18px;flex:1}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible{outline:3px solid var(--brickT);outline-offset:2px}
+.nb{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:0 14px}
+.nb:disabled{opacity:.4;cursor:default}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
+.tag{font-weight:700;color:var(--brickT)}
+.q h2{font-size:clamp(18px,2.4vw,21px);line-height:1.3;margin:0 0 14px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:11px 14px;line-height:1.4}
+.opt:not(:disabled):hover{border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt i{font-style:normal;font-weight:800;flex:none;width:1.4em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right i{color:var(--ok)}
+.opt.wrong{border-color:var(--brick);background:var(--badbg)}
+.opt.wrong i{color:var(--brickT)}
+.why{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.why b{color:var(--ok)}.why b.no{color:var(--brickT)}
+.done{background:var(--brick);color:#fff;border-radius:14px;padding:22px clamp(18px,3vw,28px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.done b{font-size:40px;line-height:1;font-weight:800}
+.done p{margin:0;max-width:46ch}
+.reset{background:transparent;color:#fff;border:1.5px solid #fff;padding:0 16px}
+.aud{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 20px}
+.aud button,.say{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:0 14px;display:inline-flex;align-items:center;gap:8px}
+.aud button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.say{min-height:36px;padding:0 12px;font-size:14px;margin-left:auto}
+.say.on{border-color:var(--brickT);color:var(--brickT)}
+.meta{align-items:center}
+.learn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 20px}
+#learn{background:var(--brick);color:#fff;border:0;padding:0 18px;font-weight:700}
+#learn:disabled{opacity:.6;cursor:default}
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-8px 0 20px}
+.rounds button{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);padding:6px 10px;line-height:1.25;text-align:left}
+.rounds button small{display:block;color:var(--muted);font-size:13px}
+.rounds button[aria-selected=true]{border-color:var(--brickT);box-shadow:inset 0 0 0 1px var(--brickT)}
+.rounds button:disabled{opacity:.5;cursor:default}
+.ask{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.ask p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{background:transparent;color:var(--brickT);border:1.5px solid var(--brickT);border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px;text-align:left}
+.askf{display:flex;gap:8px}
+.askf input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.askf input:focus-visible{outline:3px solid var(--brickT);outline-offset:1px}
+.askf button{background:var(--ink);color:var(--bg);border:0;padding:0 16px;font-weight:700}
+.pend{font-size:14px;color:var(--brickT);margin:8px 0 0}
+.lesson{background:var(--bg);border-radius:12px;padding:16px 18px;margin-top:12px}
+.lesson h3{margin:0 0 4px;font-size:19px;line-height:1.25}
+.lesson h4{margin:14px 0 4px;font-size:15px}
+.lesson p,.lesson ol{margin:0}.lesson ol{padding-left:1.3em}
+.lesson .lq{font-size:14px;color:var(--muted)}
+.lesson .src{font-size:13px;margin-top:10px;color:var(--muted)}.lesson .src a{color:var(--brickT)}
+.lhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#lib h2{font-size:26px;margin:36px 0 6px}
+#lib>p{color:var(--muted);margin:0 0 12px}
+#lib details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+#lib summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:44px}
+#lib details .lesson{margin:0 12px 12px}
+#lstat,#vstat{color:var(--muted);font-size:14px}
+#vstat{align-self:center}
+footer{font-size:13px;color:var(--muted);padding-top:0}
+@media (prefers-reduced-motion:no-preference){.why{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div><h1>Daily social strategy quiz</h1><p>Three rounds a day, morning, 1 PM and 7 PM, each with four questions: two on setting up and running systems, two on the best use case for a tool or tactic. Questions loop every <span id="cyc">3</span> days. Press Learn more to add 16 more days of new questions.</p></div>
+  <div class="stats">
+    <div class="stat"><b class="hot" id="streak">0</b><span>day streak</span></div>
+    <div class="stat"><b id="acc">–</b><span>all-time correct</span></div>
+  </div>
+</div></header>
+<main class="band"><div class="wrap">
+  <nav><button class="nb" id="prev" aria-label="Previous day">← Earlier</button><strong id="day"></strong><button class="nb" id="today">Today</button><button class="nb" id="next" aria-label="Next day">Later →</button></nav>
+  <div class="rounds" id="rounds" role="tablist"></div>
+  <div class="aud"><button id="readAll" type="button">▶ Read today's quiz aloud</button><button id="auto" type="button" aria-pressed="false">Read explanations after I answer</button><button id="snd" type="button" aria-pressed="true">Answer sounds on</button><button id="stop" type="button">■ Stop</button><span id="vstat" role="status"></span></div>
+  <div class="learn"><button id="learn" type="button">Learn more: add 16 days</button><span id="lstat" role="status">Questions loop every 3 days.</span></div>
+  <div id="quiz"></div>
+  <div id="result"></div>
+  <section id="lib"></section>
+</div></main>
+<footer class="band"><div class="wrap">Your answers and streak are saved in this browser only. The read-aloud voice is <a href="https://github.com/rhasspy/piper">Piper</a>, an open-source speech engine that runs on your device, with the Kathleen voice (CC0). Platform features change often, so check a tool's current help pages before changing a live setup.</div></footer>
+<script>
+{
+const SETUP=[
+{t:"Tracking",q:"You want GA4 to credit sales to the link in your Instagram bio. How should you set up that link?",o:["Use the plain homepage URL so it looks clean","Add UTM tags such as utm_source=instagram, utm_medium=social, utm_campaign=bio","Shorten it with any link shortener, which tracks it automatically","Add #instagram to the end of the URL"],a:1,e:"UTM parameters tell analytics exactly where a visit came from. Without them, much social traffic lands in Direct or Referral, and a #fragment is not read as a source."},
+{t:"Meta ads",q:"Why set up the Meta Conversions API alongside the Meta Pixel?",o:["It replaces the need for any ad creative","It makes ads cheaper by default","It sends events from your server, recovering conversions the browser pixel misses due to ad blockers and privacy settings","It is only needed for Facebook, not Instagram"],a:2,e:"Server-side events fill gaps left by browser tracking. Run both, and Meta deduplicates them so nothing is counted twice."},
+{t:"Meta ads",q:"You run both the Pixel and the Conversions API. What lets Meta deduplicate the same purchase sent twice?",o:["A matching event name and event ID on both events","Sending the server event exactly one minute later","Using two different ad accounts","Turning off Advanced Matching"],a:0,e:"Meta treats a browser and server event as one when the event_name and event_id match, so give each conversion a unique ID and send it through both."},
+{t:"Planning",q:"What is the best first step when building a content calendar from scratch?",o:["Pick posting times for the next 12 months","Copy a competitor's last month of posts","Choose 3 to 5 content pillars tied to your business goals, then map them across the week","Post daily until something goes viral"],a:2,e:"Pillars give every post a purpose and stop the calendar becoming random. Posting days and formats come after you know what you're talking about."},
+{t:"Workflow",q:"Which order makes a content batching day most efficient?",o:["Film one, edit one, post one, repeat","Ideate and script everything, film all of it, edit in one block, then schedule","Edit first, then decide what to film","Schedule empty slots, then try to fill them daily"],a:1,e:"Batching groups similar tasks so you stay in one mode. Switching between scripting, filming and editing for every post wastes setup time."},
+{t:"Access",q:"An agency needs to run ads on your Facebook page and Instagram account. What is the safest setup?",o:["Share your personal Facebook login with them","Give them your page admin password by email","Add the agency as a partner in Meta Business settings and assign only the assets and permissions they need","Create a second personal profile for them"],a:2,e:"Partner access through Business settings lets you grant limited permissions and remove them later, without sharing logins."},
+{t:"Instagram",q:"What must you do before you can see Instagram insights and use most scheduling tools?",o:["Reach 10,000 followers","Switch to a professional account (Business or Creator)","Pay for Meta Verified","Post at least 50 Reels"],a:1,e:"Insights and API-based schedulers such as Metricool need a professional account. It's free and takes a minute in settings."},
+{t:"Tracking",q:"Your link-in-bio page has five links. How do you see which link drives sales?",o:["Give each link its own UTM campaign or content value","Count likes on the posts that mention each link","Use the same UTM on all five links","Ask customers in a survey"],a:0,e:"A unique utm_content or utm_campaign per link lets analytics split clicks and sales link by link."},
+{t:"Listening",q:"You're setting up social listening for your brand. Which keyword set is strongest?",o:["Just your brand's @handle","Your brand name, common misspellings, product names, campaign hashtags and competitor names, with irrelevant terms excluded","Every word in your industry","Only positive words like 'love'"],a:1,e:"Most people don't tag the brand, so tracking names, misspellings and competitors catches far more of the real conversation. Exclusions cut noise."},
+{t:"Workflow",q:"Several people create posts for one brand. Which scheduler setup prevents mistakes going live?",o:["Everyone posts directly from their phone","One shared password for all tools","A review step where drafts wait for approval before they're scheduled","Only post on weekends"],a:2,e:"Approval queues (Metricool, for example, can send posts for review) catch errors and off-brand content before they publish."},
+{t:"Ads",q:"Why use a naming convention like Objective_Audience_Creative_Date for ad campaigns?",o:["Meta requires it to approve ads","It makes reports easy to filter and compare across campaigns","It lowers your cost per click","It hides campaigns from competitors"],a:1,e:"Consistent names let you sort and filter results by audience or creative months later, without opening each campaign."},
+{t:"Testing",q:"How should you set up a fair A/B test of two ad creatives?",o:["Change the image, headline and audience at once","Run version A this week and version B next week","Change one variable, run both at the same time with an even budget split, and wait for enough results","Pick the winner after the first 50 impressions"],a:2,e:"One variable, same time period and enough data mean the difference you see comes from the change, not from timing or luck."},
+{t:"Ads",q:"Which retargeting audience is set up best for a product sale?",o:["Everyone in your country","Website visitors from the last 30 days, excluding people who already bought","Only people who already bought","People who follow your competitors"],a:1,e:"Recent visitors already know you, and excluding buyers stops you paying to sell to someone who already converted."},
+{t:"Ads",q:"What is the best seed audience for a Meta lookalike audience?",o:["Your most valuable customers, such as repeat buyers","Everyone who ever liked any post","A purchased email list","People who unfollowed you"],a:0,e:"A lookalike copies the traits of its seed. Seeding with high-value customers finds more people like your best buyers. Meta needs at least 100 people from one country."},
+{t:"Analytics",q:"In GA4, how do you make a newsletter sign-up show as a conversion in your reports?",o:["Mark the sign-up event as a key event","Add the word 'conversion' to the page title","Set up a filter for your own IP address","Nothing, GA4 detects it by itself"],a:0,e:"GA4 calls conversions key events. Once the sign-up event is marked, you can see which social sources drive sign-ups."},
+{t:"Search",q:"How should you set up a TikTok or Reel so it can be found in in-app search?",o:["Use 30 unrelated trending hashtags","Put your main keyword in the caption, the on-screen text and the spoken audio","Leave the caption blank so people watch longer","Post only at midnight"],a:1,e:"Platforms read captions, text overlays and speech to match videos to searches. Saying and showing the keyword helps it rank."},
+{t:"Scheduling",q:"What is the best way to set your posting times?",o:["Always post at 9am because everyone does","Start with the times your analytics show your audience is online, then test and adjust","Post at random times","Post every hour"],a:1,e:"Audience activity data (in native insights or Metricool's best time to post) gives a starting point. Your own results then confirm it."},
+{t:"Reporting",q:"Which KPI setup matches the funnel best?",o:["Track only follower count","Awareness: reach. Engagement: saves and shares. Conversion: clicks, leads and sales","Track only likes","Awareness: sales. Conversion: impressions"],a:1,e:"Each stage needs its own measure. Follower count alone hides whether content is reaching people or driving business."},
+{t:"Automation",q:"You want people who comment 'GUIDE' on a Reel to get a link by DM. What do you need to set up?",o:["Reply to every comment by hand forever","A keyword trigger on that post in an approved DM automation tool, plus the message flow it sends","A bot that DMs every follower","A paid ad"],a:0,e:"Tools that use the official messaging API (ManyChat, for example) watch for the keyword and send the DM. Mass DMs to people who didn't ask break platform rules."},
+{t:"Brand",q:"What belongs in a shared brand asset library for your social team?",o:["Only the logo","Logos, colours, fonts, templates, approved photos and the voice guide, in clearly named folders","Everyone's personal camera rolls","Last year's ad invoices"],a:1,e:"One source for every asset keeps posts consistent and saves time hunting for the right file."},
+{t:"Reporting",q:"Which reporting rhythm works best for most social teams?",o:["Once a year","Only when something goes wrong","Weekly check of leading signals, monthly results report, quarterly strategy review","Every hour"],a:2,e:"Weekly checks let you adjust content fast, monthly reports show outcomes, and quarterly reviews change the strategy itself."},
+{t:"Community",q:"What should a social media crisis plan set up in advance?",o:["Who responds, how fast, what gets escalated and to whom, and pre-approved holding statements","A plan to delete all negative comments","A rule to never reply","Nothing, handle it in the moment"],a:0,e:"A response matrix means the right people act within minutes instead of debating ownership while the issue spreads."},
+{t:"Community",q:"Which setup speeds up community management the most?",o:["Answering everything from scratch","A library of saved replies for common questions, plus tags to sort messages by type","Turning off comments","Only answering on Fridays"],a:1,e:"Saved replies keep answers fast and consistent, and tags show which questions keep coming up for future content."},
+{t:"TikTok",q:"How do you set up a TikTok Spark Ad using a creator's post?",o:["Download their video and upload it as your own ad","The creator generates an authorization code for the post and you enter it in TikTok Ads Manager","Screenshot their post","Ask TikTok support to move the post"],a:1,e:"Spark Ads run the original post with its handle and engagement, which keeps the social proof. The code gives you permission for a set time."},
+{t:"Instagram",q:"How does an Instagram Collab post work?",o:["You tag a brand in the caption","You invite a collaborator while publishing, they accept, and the post shows on both profiles with shared likes and comments","You repost their Story","You both post the same video separately"],a:1,e:"Collab posts appear on both profiles and pool engagement, so both audiences see one post."},
+{t:"Instagram",q:"What does turning on Trial for a Reel do?",o:["Shows it first to non-followers, so you can test it before sharing it to your followers","Deletes it after 24 hours","Makes it visible only to close friends","Boosts it as a paid ad"],a:0,e:"Trial Reels let professional accounts test new ideas on people who don't follow them, then share the winners to followers."},
+{t:"YouTube",q:"How do you send Shorts viewers to your full-length video?",o:["Put the URL in the Short's title","Use YouTube's related video link on the Short to point to the long video","Say 'link in bio' only","Upload the long video as a Short"],a:1,e:"The related video link adds a tappable link under the Short that sends viewers straight to the long version."},
+{t:"LinkedIn",q:"What do you need to run a LinkedIn Thought Leader Ad?",o:["A post from a person, such as your founder or an employee, plus their approval to sponsor it","Only a company page post","A paid LinkedIn Premium account for every employee","A video longer than 10 minutes"],a:0,e:"Thought Leader Ads promote a person's post through your company's ad account, with their permission."},
+{t:"Pinterest",q:"What do you need for Rich Pins that pull product or recipe details from your site?",o:["A paid Pinterest plan","A business account, a claimed website and the right metadata on your pages","At least 1,000 Pins","A verified badge"],a:1,e:"With a claimed site and metadata (such as Open Graph or schema), Pinterest pulls titles, prices and details into the Pin automatically."},
+{t:"Workflow",q:"What is the best system for repurposing content?",o:["Post the same video everywhere with no changes","Make one core piece each week, then cut it into short clips, a carousel, a text post and an email, tracked in one sheet","Write new content for every platform every day","Only repurpose posts that failed"],a:1,e:"One core piece turned into many formats gets more reach per hour of work. Adjust each version for the platform it goes on."},
+{t:"Testing",q:"You want to find which opening hook works best on short video. What is the best setup?",o:["Change the whole video every time","Keep the body of the video the same and test different first 2 to 3 seconds","Test hooks only on Sundays","Use the longest hook possible"],a:1,e:"Holding everything else constant shows the hook's effect on retention. Trial Reels are a good way to run this test."},
+{t:"Legal",q:"A customer posts a great video of your product. How should you set it up for reuse in ads?",o:["Download and use it, since it's public","Get their written permission (for example a signed release or a clear reply agreeing to your terms), then credit them","Crop out their face and use it","Remove the audio and use it"],a:1,e:"Public doesn't mean free to use. Written permission protects you, especially for paid ads."}
+];
+const USE=[
+{t:"Instagram",q:"What is the best use of Instagram Stories?",o:["Long tutorials for new audiences","Time-sensitive, interactive content for existing followers, using polls, quizzes and link stickers","Permanent portfolio pieces","Reaching people who have never heard of you"],a:1,e:"Stories mainly reach people who already follow you. They're ideal for quick updates, interaction and driving clicks."},
+{t:"Instagram",q:"What is the best use of an Instagram broadcast channel?",o:["Cold outreach to strangers","One-to-many updates to your most engaged fans, such as early access, drops and behind the scenes","Customer support tickets","Posting the same content as your feed"],a:1,e:"Followers opt in, so the channel works as a VIP list. Exclusive news makes joining worthwhile."},
+{t:"LinkedIn",q:"For a B2B company, what usually gets more reach on LinkedIn?",o:["The founder posting from their personal profile","Only the company page","Only paid ads","Posting job ads every day"],a:0,e:"People follow people. Founders and team members usually get more organic reach than company pages, and the page can amplify them."},
+{t:"Pinterest",q:"What is Pinterest's best use case?",o:["Breaking news","Evergreen, search-driven content that sends traffic to your site for months, such as recipes, DIY, home and products","Live streaming","Private messaging with customers"],a:1,e:"Pinterest works like a visual search engine. Pins can drive clicks for a long time, unlike most social feeds."},
+{t:"TikTok",q:"When is a Spark Ad the best choice on TikTok?",o:["When you have no organic content yet","To boost an organic post that's already performing, keeping its likes and comments as social proof","To run a text-only ad","To hide your brand name"],a:1,e:"Spark Ads amplify content that has proven itself, and the visible engagement makes the ad more credible."},
+{t:"Ads",q:"What is the best creative for a retargeting ad to people who added to cart but didn't buy?",o:["A brand awareness video introducing the company","Customer reviews, a reminder of the product they viewed, or an incentive like free shipping","A hiring post","A meme unrelated to the product"],a:1,e:"These people already know you. Remove the last doubts with proof, reminders and a reason to buy now."},
+{t:"Ads",q:"What is a lookalike audience best for?",o:["Re-engaging past buyers","Scaling prospecting by reaching new people who resemble your best customers","Excluding existing customers","Targeting your own employees"],a:1,e:"Lookalikes help you grow beyond the people you already know while keeping targeting tied to proven buyers."},
+{t:"Formats",q:"What is the best use of an Instagram carousel?",o:["Breaking news","Step-by-step education, frameworks and checklists people want to save","A single quick joke","A long vlog"],a:1,e:"Swipeable slides suit structured, save-worthy content, and saves signal value to the algorithm."},
+{t:"Formats",q:"What is short-form video (Reels, TikTok, Shorts) best at?",o:["Reaching new people who don't follow you yet","Deep product documentation","Private customer support","Legal announcements"],a:0,e:"Short video is recommended widely to non-followers, so it's the main discovery format on most platforms."},
+{t:"Content",q:"Where does user-generated content (UGC) usually work best?",o:["Only in your bio","As social proof in ads and on product pages, where real customers build trust","Hidden in archived Stories","Only in internal reports"],a:1,e:"People trust other customers more than brands. UGC ads often feel native and can lower costs."},
+{t:"Influencers",q:"When are micro-influencers (about 10k to 100k followers) the best choice?",o:["When you need the largest possible reach in one post","For niche products, where a trusted voice and an engaged audience matter more than raw reach","When you have no product yet","For crisis communications"],a:1,e:"Smaller creators often have tighter niches and stronger trust, which can mean better engagement for the price."},
+{t:"Listening",q:"What is the most valuable use of social listening data?",o:["Counting your followers","Spotting complaints early, finding content ideas and seeing gaps competitors leave open","Picking your logo colour","Deleting negative posts"],a:1,e:"Listening turns real conversations into early warnings, product feedback and topics your audience already cares about."},
+{t:"Testing",q:"Your ad has high reach but a very low click-through rate. What should you test first?",o:["The hook and creative, because people aren't stopping to engage","Your billing method","Your page's About section","Nothing, low CTR is normal"],a:0,e:"Low CTR usually means the creative doesn't grab attention or the offer isn't clear. Test new hooks before changing the budget."},
+{t:"Instagram",q:"What is the best use of Instagram poll and question stickers?",o:["Making Stories longer","Quick audience research, such as which product, topic or time people prefer","Replacing customer service","Selling directly"],a:1,e:"Stickers give you free, fast feedback from real followers, and replies can become your next posts."},
+{t:"YouTube",q:"What is long-form YouTube best for?",o:["Flash sales that end today","Evergreen, searchable content like tutorials and reviews that builds deep trust","Short memes","Replacing email"],a:1,e:"YouTube is a search engine. Helpful long videos keep getting found for years and earn more trust per view."},
+{t:"LinkedIn",q:"What is the best use of LinkedIn Thought Leader Ads?",o:["Promoting job openings only","Amplifying an executive's or expert's credible post to specific job titles and companies","Selling cheap impulse products","Recruiting influencers"],a:1,e:"Content from a real person often earns more trust and engagement than a brand ad, and you keep LinkedIn's precise B2B targeting."},
+{t:"Instagram",q:"When is a Collab post the best choice?",o:["Partnering with a complementary brand or creator to reach their audience","Posting alone","Talking to customer support","Running a private poll"],a:0,e:"Collab posts put one post in front of both audiences, which is great for launches and partnerships."},
+{t:"Instagram",q:"What is the best use of Trial Reels?",o:["Testing a new format or hook on non-followers without putting it in your followers' feed","Posting announcements your followers must see","Running ads","Sharing private content"],a:0,e:"Trials lower the risk of experiments. If a test does well, share it to your followers."},
+{t:"Formats",q:"What is live video best used for?",o:["Polished brand ads","Q&As, launches and real-time conversation that build connection","Evergreen tutorials only","Posting when you have nothing to say"],a:1,e:"Live works when real-time interaction is the point. Answering questions on air builds trust fast."},
+{t:"Automation",q:"What is the best use of comment-to-DM automation?",o:["Sending everyone the same sales pitch unprompted","Delivering a lead magnet like a guide or discount when someone comments a keyword","Replacing all human replies","Spamming competitors' followers"],a:1,e:"It rewards an action the person chose, starts a conversation in DMs and often grows your email list."},
+{t:"Analytics",q:"What is UTM data most useful for?",o:["Counting likes","Comparing which platforms and posts drive sign-ups and sales, not just clicks","Choosing hashtags","Measuring follower count"],a:1,e:"Linking social traffic to conversions in analytics shows where to put time and budget."},
+{t:"Metrics",q:"On Instagram, which signals best show a post really connected with people?",o:["Likes only","Shares (sends) and saves","Follower count","How many hashtags it has"],a:1,e:"Sharing to a friend or saving for later takes more intent than a like. Instagram has said sends are a strong signal for reach."},
+{t:"Strategy",q:"What is the best use of an employee advocacy programme?",o:["Making staff post the exact same caption","Extending reach and trust by letting team members share real stories about the company in their own words","Replacing the company page","Collecting employee passwords"],a:1,e:"People trust people. Real voices reach networks the brand page can't, but scripted copy-paste posts feel fake."},
+{t:"Community",q:"What is a Facebook Group best for?",o:["One-off ads","Building a community for customers to help each other, improving retention and support","Posting only promotions","Hiding from customers"],a:1,e:"Groups encourage conversation between members, which builds loyalty beyond what a page can do."},
+{t:"Platforms",q:"What are X and Threads best used for?",o:["Long video tutorials","Fast, real-time conversation, quick takes and joining trending topics","Product catalogues","Private customer data"],a:1,e:"Text-first feeds reward speed and personality. Reply to others, not just broadcasting."},
+{t:"Strategy",q:"Why connect social media to an email list?",o:["Email is outdated","To turn followers into an audience you own, which no algorithm change can take away","To stop posting on social","To spam followers"],a:1,e:"A lead magnet moves followers to email, where you control reach and can sell directly."},
+{t:"Content",q:"What does behind-the-scenes content do best?",o:["Drive instant sales from cold audiences","Humanise the brand and build trust by showing the people and process","Replace product photos","Rank in Google search"],a:1,e:"Showing how things are made and who makes them creates connection that polished ads usually can't."},
+{t:"Content",q:"What should you do with a top-performing post from six months ago?",o:["Delete it","Refresh and repost it, or turn it into a new format, since most of today's audience hasn't seen it","Never mention it again","Pin it to a competitor"],a:1,e:"Proven ideas are low-risk. Re-sharing or reworking winners gets more value from content you already made."},
+{t:"Ads",q:"When should you use Ads Manager instead of the Boost button?",o:["Never, Boost has every option","When you need conversion objectives, custom audiences, testing and detailed placement control","Only for posts with no images","When you want fewer results"],a:1,e:"Boost is quick for engagement. Ads Manager gives the full toolkit for performance campaigns."},
+{t:"Local",q:"A local café has a small ad budget. What is the best use of it?",o:["Nationwide awareness ads","Ads targeted to a small radius around the café, featuring real dishes and an offer","Ads aimed only at competitors' cities","No targeting at all"],a:1,e:"Radius targeting spends only on people who can actually visit, so a small budget goes further."},
+{t:"Profile",q:"What is the best use of pinned posts on your profile?",o:["Pinning your three oldest posts","Pinning posts that explain who you are, show your best result or offer, and point new visitors to the next step","Pinning random memes","Pinning nothing"],a:1,e:"New visitors decide in seconds. Pinned posts act like a landing page for your profile."},
+{t:"Strategy",q:"What is the best use of a content pillar like 'education'?",o:["Teaching your audience something useful, so they trust you and save or share the post","Posting only discount codes","Posting unrelated trends","Replying to spam"],a:0,e:"Helpful content builds authority and gets saved and shared, which feeds both reach and trust."}
+];
+const KEY="smq-v1";
+let prefs={auto:false,snd:true};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem("smq-prefs"))||{})}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem("smq-prefs",JSON.stringify(prefs))}catch(e){}};
+/* Open-source voice: Piper TTS (MIT) with the Kathleen voice (CC0), espeak-ng phonemizer and ONNX Runtime Web, all served from this page's own files */
+const TB=new URL("tts/",location.href).href;let tts=null,ttsP=null,tok=0,cur=null;
+const say=t=>{const e=$("vstat");if(e)e.textContent=t};
+const addScript=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)});
+async function getBuf(urls,label){let got=0;const out=[];
+  for(const u of urls){const r=await fetch(TB+u);if(!r.ok)throw new Error(u);const rd=r.body.getReader();
+    for(;;){const {done,value}=await rd.read();if(done)break;out.push(value);got+=value.length;say(label+" "+(got/1048576).toFixed(0)+" MB")}}
+  const b=new Uint8Array(got);let o=0;for(const c of out){b.set(c,o);o+=c.length}return b.buffer}
+const unb64=buf=>{const s=atob(new TextDecoder().decode(buf).replace(/\s/g,""));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
+async function getB64(urls,label,gz){const parts=[];for(const u of urls)parts.push(unb64(await getBuf([u],label)));
+  let n=0;for(const p of parts)n+=p.length;let b=new Uint8Array(n),o=0;for(const p of parts){b.set(p,o);o+=p.length}
+  if(gz)return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  return b.buffer}
+function loadTTS(){return ttsP||(ttsP=(async()=>{
+  say("Loading the voice (about 110 MB the first time)...");
+  await addScript(TB+"ort.wasm.min.js");await addScript(TB+"piper_phonemize.js");
+  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=TB;
+  const cfgV=await (await fetch(TB+"voice.json")).json();
+  const pw=await getBuf(["piper_phonemize.wasm"],"Loading the voice:");
+  const pd=await getB64(["espeak.txt"],"Loading the voice:",true);
+  const md=await getB64(["voice-1.txt","voice-2.txt","voice-3.txt"],"Loading the voice:");
+  say("Starting the voice...");
+  const sess=await ort.InferenceSession.create(md,{executionProviders:["wasm"]});
+  tts={cfgV,pw,pd,sess};say("");return tts})().catch(e=>{ttsP=null;say("The voice couldn't load. Check your connection and press Listen again.");throw e}))}
+async function phon(text){const T=tts;return new Promise(async(ok,no)=>{try{const mod=await createPiperPhonemize({
+    print:d=>{try{ok(JSON.parse(d).phoneme_ids)}catch(e){no(e)}},printErr:()=>{},
+    wasmBinary:T.pw,getPreloadedPackage:()=>T.pd.slice(0),locateFile:u=>TB+u});
+  mod.callMain(["-l",T.cfgV.espeak.voice,"--input",JSON.stringify([{text}]),"--espeak_data","/espeak-ng-data"])}catch(e){no(e)}})}
+async function synth(text){const ids=await phon(text);const I=tts.cfgV.inference;
+  const r=await tts.sess.run({input:new ort.Tensor("int64",BigInt64Array.from(ids,BigInt),[1,ids.length]),
+    input_lengths:new ort.Tensor("int64",BigInt64Array.from([BigInt(ids.length)]),[1]),
+    scales:new ort.Tensor("float32",Float32Array.from([I.noise_scale,I.length_scale,I.noise_w]),[3])});
+  return r.output.data}
+const actx=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC};
+const hush=()=>{tok++;if(cur){try{cur.stop()}catch(e){}cur=null}say("")};
+const play=pcm=>new Promise(ok=>{const c=actx(),sr=tts.cfgV.audio.sample_rate,b=c.createBuffer(1,pcm.length,sr);b.copyToChannel(pcm,0);
+  const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.onended=ok;cur=s;s.start()});
+async function speak(parts){hush();const my=tok;actx();
+  const lines=parts.flatMap(t=>String(t).match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(Boolean);
+  try{await loadTTS();if(my!==tok)return;
+    let next=synth(lines[0]);
+    for(let i=0;i<lines.length;i++){const pcm=await next;if(my!==tok)return;next=i+1<lines.length?synth(lines[i+1]):null;await play(pcm);if(my!==tok)return}
+  }catch(e){if(my===tok&&tts)say("Couldn't read that aloud. Press Listen to try again.")}}
+const qText=(q,i)=>["Question "+(i+1)+". "+q.k+". "+q.q,...q.o.map((o,j)=>"ABCD"[j]+". "+o)];
+var AC;const tone=ok=>{if(!prefs.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+  (ok?[523.25,783.99]:[311.13,233.08]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"sine":"triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t+k*.12);g.gain.exponentialRampToValueAtTime(.18,t+k*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+k*.12+.22);
+  o.connect(g).connect(AC.destination);o.start(t+k*.12);o.stop(t+k*.12+.25)})}catch(e){}};
+let store={days:{}};
+try{store=JSON.parse(localStorage.getItem(KEY))||store;store.days=store.days||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dayNum=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,20))/864e5);
+const mix=(q,seed)=>{let s=(seed*2654435761+12345)>>>0;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+  const idx=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}};
+const SF=[["What is a UTM parameter?", "How do I build UTM links quickly?"], ["What is the Meta Conversions API?", "How do I connect the Conversions API on Shopify or WordPress?"], ["What is event deduplication?", "What is an event ID and where do I find it?"], ["What are content pillars?", "How do I build a content calendar in Metricool?"], ["What is content batching?", "How do I plan a batching day?"], ["What is Meta Business Suite?", "How do I add a partner in Meta Business settings?"], ["What's the difference between a Creator and a Business account?", "How do I switch to a professional account?"], ["What is utm_content used for?", "What are the best link-in-bio tools?"], ["What is social listening?", "Which tools can I use for social listening?"], ["How do I set up an approval workflow in Metricool?", "Who should approve social posts?"], ["What is the difference between a campaign, an ad set and an ad?", "How should I name ad campaigns?"], ["What is an A/B test?", "How long should an A/B test run?"], ["What is a custom audience?", "How do I exclude buyers from my ads?"], ["What is a lookalike audience?", "How do I upload a customer list to Meta?"], ["What is a key event in GA4?", "How do I see social traffic in GA4?"], ["What is social SEO?", "How do I find the keywords people search on TikTok?"], ["How do I find my best time to post?", "Does posting time still matter?"], ["What is a marketing funnel?", "Which metrics should I check every week?"], ["What is ManyChat?", "What are Instagram's rules for automated DMs?"], ["What is a brand style guide?", "How should I organise brand files?"], ["What should go in a monthly social media report?", "What is a leading indicator?"], ["What is a holding statement?", "How do I build a crisis response plan?"], ["How do I set up saved replies on Instagram?", "What is community management?"], ["What is a TikTok Spark Ad?", "How long does a Spark Ads authorization code last?"], ["What is an Instagram Collab post?", "How do I invite a collaborator to a post?"], ["What are Trial Reels?", "How do I read Trial Reel results?"], ["How do I link a Short to a long YouTube video?", "What are YouTube Shorts best for?"], ["What is a LinkedIn Thought Leader Ad?", "How do I get approval to sponsor someone's LinkedIn post?"], ["What are Rich Pins?", "How do I claim my website on Pinterest?"], ["What is content repurposing?", "How do I turn one video into many posts?"], ["What is a hook in short video?", "What is audience retention?"], ["What is a content usage release?", "How do I ask a customer for permission to use their post?"]];
+const UF=[["What are Instagram link stickers?", "How often should I post Stories?"], ["What is an Instagram broadcast channel?", "How do I start a broadcast channel?"], ["How do I grow a founder's LinkedIn profile?", "What is employee advocacy?"], ["How does Pinterest search work?", "What is a Pinterest business account?"], ["When should I boost a post?", "How do I pick which posts to turn into ads?"], ["What is cart abandonment?", "What is dynamic product retargeting?"], ["What is prospecting in paid ads?", "How big should a lookalike audience be?"], ["How do I design a good carousel?", "Why do saves matter?"], ["How does the For You feed decide what to show?", "How long should a Reel be?"], ["What is UGC?", "How do I find UGC creators?"], ["What is a micro-influencer?", "How do I brief and pay an influencer?"], ["How do I turn complaints into content?", "What is a competitor gap?"], ["What is click-through rate (CTR)?", "What is a good CTR for Meta ads?"], ["Which Story stickers are there?", "How do I use poll results for content?"], ["What is YouTube SEO?", "How do I pick YouTube video topics?"], ["How does LinkedIn ad targeting work?", "Who should be a thought leader in my company?"], ["How do I find brands to collaborate with?", "What makes a good partnership post?"], ["How do I test new content formats?", "What should I do if a Trial Reel does well?"], ["How do I plan an Instagram or TikTok Live?", "What should I do after a Live ends?"], ["What is a lead magnet?", "How do I write a DM flow that converts?"], ["What is attribution?", "How do I compare platforms in GA4?"], ["What is 'sends per reach'?", "How do I make posts more shareable?"], ["How do I start an employee advocacy programme?", "What should employees post about?"], ["How do I start a Facebook Group for my brand?", "How do I keep a group active?"], ["What is Threads?", "How often should I post on X or Threads?"], ["Why does owning an email list matter?", "How do I grow an email list from Instagram?"], ["What are good behind-the-scenes post ideas?", "What is brand storytelling?"], ["What is evergreen content?", "How do I find my top posts in Metricool?"], ["What is Meta Ads Manager?", "What is a campaign objective?"], ["What is radius targeting?", "How do I promote a local business on Instagram?"], ["How do I pin a post on Instagram?", "What should my Instagram bio say?"], ["How do I make educational posts that get saved?", "What are content pillars?"]];
+SETUP.forEach((q,i)=>q.f=SF[i]);USE.forEach((q,i)=>q.f=UF[i]);
+const BUILT=Array.from({length:16},(_,k)=>[{k:"Setup",...SETUP[2*k]},{k:"Use case",...USE[2*k]},{k:"Setup",...SETUP[2*k+1]},{k:"Use case",...USE[2*k+1]}]);
+let cfg={P:3,start:0,extra:[]};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem("smq-cfg"))||{})}catch(e){}
+const pool=()=>BUILT.concat(cfg.extra);
+const m=(x,L)=>((x%L)+L)%L;
+const ROUNDS=[{n:"Morning",h:0,l:"Open now"},{n:"Afternoon",h:13,l:"Opens at 1 PM"},{n:"Evening",h:19,l:"Opens at 7 PM"}];
+const pick=(d,r)=>{const d0=dayNum(d),P=Math.min(cfg.P*3,pool().length),s=m((d0-cfg.start)*3+r,P);return pool()[s].map((q,i)=>mix(q,(d0*3+r)*4+i+1000))};
+const rk=(d,r)=>r?key(d)+"-r"+(r+1):key(d);
+const qsFor=(d,r)=>store.days[rk(d,r)]?.qs||pick(d,r);
+let view=today(),vr=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function stats(){
+  let r=0,t=0;for(const k in store.days){const a=store.days[k];if(a.done){r+=a.score;t+=4}}
+  $("acc").textContent=t?Math.round(100*r/t)+"%":"–";
+  const any=d=>[0,1,2].some(r=>store.days[rk(d,r)]?.done);
+  let s=0,d=today();if(!any(d))d.setDate(d.getDate()-1);
+  while(any(d)){s++;d.setDate(d.getDate()-1)}
+  $("streak").textContent=s;
+}
+const isOpen=(d,r)=>key(d)!==key(today())||new Date().getHours()>=ROUNDS[r].h;
+function bestRound(){let b=0;for(let r=0;r<3;r++)if(isOpen(view,r)){b=r;if(!store.days[rk(view,r)]?.done)return r}return b}
+function render(){
+  if(!isOpen(view,vr))vr=bestRound();
+  $("rounds").innerHTML=ROUNDS.map((R,r)=>{const rec=store.days[rk(view,r)],open=isOpen(view,r);
+    return `<button type="button" role="tab" data-r="${r}" aria-selected="${r===vr}" ${open?"":"disabled"}>${R.n}<small>${!open?R.l:rec?.done?rec.score+"/4 done":rec?.ans?.some(x=>x!==null&&x!==undefined)?"In progress":"Ready"}</small></button>`}).join("");
+  initRound(view,vr);
+  const k=rk(view,vr),qs=qsFor(view,vr),rec=store.days[k]||{ans:[null,null,null,null]};
+  const isToday=k===key(today());
+  $("day").textContent=isToday?"Today, "+view.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}):view.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  $("next").disabled=isToday;$("today").disabled=isToday;
+  $("quiz").innerHTML=qs.map((q,i)=>{const a=rec.ans[i],has=a!==null&&a!==undefined;
+    return `<section class="q"><div class="meta"><span>Question ${i+1} of 4</span><span class="tag">${q.k}</span><span>${esc(q.t)}</span><button class="say" type="button" data-say="${i}" aria-label="Read question ${i+1} aloud">▶ Listen</button></div><h2>${esc(q.q)}</h2><div class="opts">${q.o.map((o,j)=>`<button class="opt${has&&j===q.a?" right":""}${has&&j===a&&a!==q.a?" wrong":""}" data-q="${i}" data-o="${j}" ${has?"disabled":""}><i>${"ABCD"[j]}</i><span>${esc(o)}</span></button>`).join("")}</div>${has?`<p class="why"><b class="${a===q.a?"":"no"}">${a===q.a?"Correct.":"Not quite. The answer is "+"ABCD"[q.a]+"."}</b> ${esc(q.e)}</p>`:""}${askHTML(k+":"+i,has?q.f:null)}</section>`}).join("");
+  if(rec.done){const msg=["Review the explanations and try again tomorrow.","A start. Read the explanations above.","Halfway there.","Strong work.","Perfect score."][rec.score];
+    $("result").innerHTML=`<div class="done"><div><b>${rec.score}/4</b></div><p>${msg} ${vr<2?"Next round opens at "+(vr?"7 PM":"1 PM")+".":"Three new rounds tomorrow."}</p><button class="reset" id="retry">Retake this round</button></div>`;
+  }else $("result").innerHTML="";
+  renderLib();stats();
+}
+$("quiz").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){ask(c.dataset.ask,c.dataset.src);return}
+  const ls=e.target.closest("[data-lesson]");if(ls){const l=lessons.find(x=>x.id===ls.dataset.lesson);if(l)speak(lessonText(l));return}
+  const s=e.target.closest(".say");if(s){const i=+s.dataset.say,q=qsFor(view,vr)[i],a=(store.days[rk(view,vr)]||{ans:[]}).ans[i];
+    const parts=qText(q,i);if(a!==null&&a!==undefined)parts.push((a===q.a?"You got it right. ":"The answer is "+"ABCD"[q.a]+". ")+q.e);speak(parts);return}
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  const k=rk(view,vr),i=+b.dataset.q,o=+b.dataset.o,qs=qsFor(view,vr);
+  const rec=store.days[k]||(store.days[k]={ans:[null,null,null,null]});rec.qs=rec.qs||qs;
+  if(rec.ans[i]!==null&&rec.ans[i]!==undefined)return;rec.ans[i]=o;
+  if(rec.ans.every(x=>x!==null&&x!==undefined)){rec.done=true;rec.score=rec.ans.filter((x,j)=>x===qs[j].a).length}
+  save();render();
+  if(qs[i].pid)grade(qs[i].pid,o===qs[i].a);
+  {const q=qs[i];tone(o===q.a);if(prefs.auto)speak([(o===q.a?"Correct. ":"Not quite. The answer is "+"ABCD"[q.a]+". ")+q.e]);else hush()}
+  if(rec.done)$("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+});
+$("result").addEventListener("click",e=>{if(e.target.id==="retry"){delete store.days[rk(view,vr)];save();render();scrollTo({top:0})}});
+const syncP=()=>{$("auto").setAttribute("aria-pressed",prefs.auto);$("snd").setAttribute("aria-pressed",prefs.snd);$("snd").textContent=prefs.snd?"Answer sounds on":"Answer sounds off"};
+$("auto").addEventListener("click",()=>{prefs.auto=!prefs.auto;savePrefs();syncP()});
+$("snd").addEventListener("click",()=>{prefs.snd=!prefs.snd;savePrefs();syncP()});
+$("stop").addEventListener("click",hush);
+$("readAll").addEventListener("click",()=>speak(qsFor(view,vr).flatMap(qText)));
+syncP();
+$("rounds").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;vr=+b.dataset.r;hush();render()});
+$("prev").addEventListener("click",()=>{view.setDate(view.getDate()-1);vr=0;render()});
+$("next").addEventListener("click",()=>{if(key(view)!==key(today())){view.setDate(view.getDate()+1);vr=0;render()}});
+$("today").addEventListener("click",()=>{view=today();vr=bestRound();render()});
+setInterval(()=>{if(key(view)===key(today())&&ROUNDS.some((R,r)=>isOpen(view,r)!==!$("rounds").children[r]?.disabled))render()},60000);
+addEventListener("claude:export",e=>e.detail.setRows("#quiz",qsFor(view,vr).map((q,i)=>({"#":i+1,"Type":q.k,"Question":q.q,"Options":q.o.map((o,j)=>"ABCD"[j]+") "+o).join(" | "),"Answer":"ABCD"[q.a]+") "+q.o[q.a],"Why":q.e}))));
+let DB=null,UID=null,SAMPLE=null,WEB=false;
+let lessons=[];const pend={};let drafts={};
+try{lessons=JSON.parse(localStorage.getItem("smq-lessons"))||[]}catch(e){}
+const H=window.claude?.hot;H?.snapshot?.(()=>({drafts}));H?.ready?.(d=>{if(d&&d.drafts){drafts=d.drafts;render()}});
+const safeUrl=u=>/^https:\/\//.test(String(u))?String(u):null;
+function lessonHTML(l,inLib){const L=x=>esc(x||"");
+  return `<article class="lesson"><div class="lhead"><div><h3>${L(l.title)}</h3><p class="lq">You asked: ${L(l.ask)}</p></div><button class="say" type="button" data-lesson="${L(l.id)}">▶ Listen</button></div>
+  <h4>What it is</h4><p>${L(l.what)}</p>
+  <h4>How to set it up</h4><ol>${(l.setup||[]).map(s=>`<li>${L(s)}</li>`).join("")}</ol>
+  <h4>When to use it</h4><p>${L(l.when)}</p>
+  ${l.example?`<h4>Example</h4><p>${L(l.example)}</p>`:""}${l.tip?`<h4>Tip</h4><p>${L(l.tip)}</p>`:""}
+  ${(l.sources||[]).length?`<p class="src">Sources: ${l.sources.map(s=>{const u=safeUrl(s.url);return u?`<a href="${L(u)}" target="_blank" rel="noopener">${L(s.title||u)}</a>`:""}).filter(Boolean).join(" · ")}</p>`:""}
+  <p class="src">${(l.qs||[]).length} quiz questions from this lesson are added to your future rounds.</p>
+  ${askHTML("L:"+l.id,l.f,true)}</article>`}
+function askHTML(src,f,inLesson){const mine=lessons.filter(l=>l.src===src&&!inLesson);
+  return `<div class="ask">${f&&f.length?`<p>Learn more about:</p><div class="chips">${f.map(x=>`<button class="chip" type="button" data-src="${esc(src)}" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
+  <form class="askf" data-src="${esc(src)}"><input id="ask-${esc(src.replace(/[^\w-]/g,"_"))}" name="ask" autocomplete="off" placeholder="Ask your own question about this" value="${esc(drafts[src]||"")}" aria-label="Ask a question"><button type="submit">Ask</button></form>
+  ${pend[src]?`<p class="pend" role="status">${esc(pend[src])}</p>`:""}${mine.map(l=>lessonHTML(l)).join("")}</div>`}
+function renderLib(){const el=$("lib");if(!lessons.length){el.innerHTML="";return}
+  el.innerHTML=`<h2>Your lessons</h2><p>${lessons.length} lesson${lessons.length>1?"s":""} from your questions. Each one adds questions to future rounds.</p>`+lessons.slice().sort((a,b)=>b.created-a.created).map(l=>`<details><summary>${esc(l.title)}</summary>${lessonHTML(l,true)}</details>`).join("")}
+const lessonText=l=>[l.title+".","What it is. "+l.what,"How to set it up.",...(l.setup||[]).map((s,i)=>"Step "+(i+1)+". "+s),"When to use it. "+l.when,l.example?"Example. "+l.example:"",l.tip?"Tip. "+l.tip:""].filter(Boolean);
+const saveLessonsLocal=()=>{try{localStorage.setItem("smq-lessons",JSON.stringify(lessons))}catch(e){}};
+async function saveLesson(l){l.upd=Date.now();saveLessonsLocal();
+  if(DB&&UID){try{await DB.doc("data/users/"+UID+"/lists/lessons/"+l.id).set({j:JSON.stringify(l),created:l.created,ask:String(l.ask).slice(0,500)})}catch(e){}}}
+function initRound(d,r){const k=rk(d,r);if(store.days[k]||key(d)!==key(today())||!isOpen(d,r))return;
+  const td=dayNum(today()),qs=pick(d,r);
+  const due=lessons.flatMap(l=>(l.qs||[]).map((q,i)=>({l,i,q}))).filter(x=>x.q.due<=td&&x.q.last!==td).sort((a,b)=>a.q.due-b.q.due).slice(0,2);
+  [3,1].forEach((pos,j)=>{const x=due[j];if(!x)return;qs[pos]=mix({...x.q,k:"Your question",f:x.l.f,pid:x.l.id+":"+x.i},(td*3+r)*4+pos+5000);x.q.last=td;saveLesson(x.l)});
+  store.days[k]={ans:[null,null,null,null],qs};save()}
+function grade(pid,ok){const [lid,i]=pid.split(":");const l=lessons.find(x=>x.id===lid);const q=l&&l.qs&&l.qs[+i];if(!q)return;
+  const td=dayNum(today());q.box=ok?Math.min((q.box||0)+1,5):0;q.due=td+[1,3,7,14,30,60][q.box];saveLesson(l)}
+async function ask(text,src){text=String(text||"").trim();if(!text)return;
+  if(!SAMPLE){pend[src]="Lessons need Claude, which isn't available in this view right now. Open the quiz on claude.ai while signed in.";render();return}
+  pend[src]="Writing your lesson. This takes about 20 to 40 seconds...";delete drafts[src];render();
+  let ctx="";const [k,i]=src.split(":");
+  if(k==="L"){const l=lessons.find(x=>x.id===i);if(l)ctx="They were reading a lesson titled \""+l.title+"\"."}
+  else{const rec=store.days[k];const q=rec&&rec.qs&&rec.qs[+i];if(q)ctx="They were answering this quiz question: \""+q.q+"\" (correct answer: \""+q.o[q.a]+"\")."}
+  const prompt="Someone learning social media marketing asked: \""+text+"\". "+ctx+" Teach them as if they were in 5th grade: short sentences, simple words, and one friendly comparison to everyday life. Cover what it is, how to set it up step by step (say where in the app or tool to click, using current steps), when to use it and when not to, and one real-world example. Then write 2 multiple-choice quiz questions that test this lesson (one about setting it up, one about the best use case), each with 4 short options, exactly one correct, and a one-sentence explanation. Also suggest 2 follow-up questions they might want to ask next. Return only JSON, no other text: {\"title\":short title,\"what\":string,\"setup\":[short steps],\"when\":string,\"example\":string,\"tip\":string,\"quiz\":[{\"k\":\"Setup\" or \"Use case\",\"t\":short topic,\"q\":question,\"o\":[4 options],\"a\":index 0-3 of correct option,\"e\":explanation}],\"f\":[2 follow-up questions],\"sources\":[{\"title\":string,\"url\":https url}]}";
+  try{const res=await SAMPLE(prompt,WEB?{webSearch:true,modelTier:"default"}:{modelTier:"default"});
+    const m=String(res.text||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("format");const v=JSON.parse(m[0]);
+    if(!v.title||!v.what)throw new Error("format");
+    const td=dayNum(today());
+    const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),src,ask:text,created:Date.now(),title:String(v.title),what:String(v.what),
+      setup:(Array.isArray(v.setup)?v.setup:[]).map(String),when:String(v.when||""),example:String(v.example||""),tip:String(v.tip||""),
+      f:(Array.isArray(v.f)?v.f:[]).map(String).slice(0,3),
+      sources:(res.sources&&res.sources.length?res.sources:(Array.isArray(v.sources)?v.sources:[])).filter(s=>s&&safeUrl(s.url)).slice(0,5).map(s=>({title:String(s.title||""),url:String(s.url)})),
+      qs:(Array.isArray(v.quiz)?v.quiz:[]).filter(valid).slice(0,3).map(q=>({k:"Your question",t:String(q.t||"Your question"),q:q.q,o:q.o,a:q.a,e:q.e,box:0,due:td}))};
+    lessons.push(l);delete pend[src];await saveLesson(l);render();
+  }catch(e){pend[src]=e&&e.code==="rate_limited"?"Too many requests just now. Try again in a few minutes.":e&&e.code==="not_granted"?"Claude wasn't allowed to answer. Press Ask again and allow it.":"Couldn't write that lesson. Try asking again.";render()}}
+$("quiz").addEventListener("submit",e=>{const f=e.target.closest(".askf");if(!f)return;e.preventDefault();const inp=f.querySelector("input");ask(inp.value,f.dataset.src)});
+$("quiz").addEventListener("input",e=>{const f=e.target.closest(".askf");if(f)drafts[f.dataset.src]=e.target.value});
+$("lib").addEventListener("submit",e=>{const f=e.target.closest(".askf");if(!f)return;e.preventDefault();ask(f.querySelector("input").value,f.dataset.src)});
+$("lib").addEventListener("input",e=>{const f=e.target.closest(".askf");if(f)drafts[f.dataset.src]=e.target.value});
+$("lib").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){ask(c.dataset.ask,c.dataset.src);return}
+  const ls=e.target.closest("[data-lesson]");if(ls){const l=lessons.find(x=>x.id===ls.dataset.lesson);if(l)speak(lessonText(l))}});
+const showCfg=()=>{$("cyc").textContent=cfg.P;$("lstat").textContent="Questions loop every "+cfg.P+" days."};
+const saveCfg=async()=>{try{localStorage.setItem("smq-cfg",JSON.stringify(cfg))}catch(e){}
+  if(DB&&UID){try{await DB.doc("data/users/"+UID+"/quizcfg").set({P:cfg.P,start:cfg.start,extra:JSON.stringify(cfg.extra)})}catch(e){}}};
+const valid=q=>q&&typeof q.q==="string"&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>typeof x==="string")&&Number.isInteger(q.a)&&q.a>=0&&q.a<4&&typeof q.e==="string";
+async function gen(days,onProg){
+  const seen=pool().flat().map(q=>q.q);const out=[];
+  while(out.length<days){const n=Math.min(4,days-out.length);
+    const prompt="You write a daily multiple-choice quiz for a social media marketer. Write "+n+" quiz rounds. Each round has exactly 4 questions in this order: Setup, Use case, Setup, Use case. Setup questions test how to set up, configure and run social media systems (tracking, ads audiences, scheduling, automation, workflows, reporting, platform features). Use case questions test the best possible use of a platform, feature, format or tactic, often as a short scenario. Each question has 4 short options with exactly one clearly correct answer, plausible wrong answers, and a one or two sentence explanation. Avoid anything likely to be out of date. Do not repeat or closely rephrase any of these existing questions:\n- "+seen.concat(out.flat().map(q=>q.q)).join("\n- ")+"\n\nReturn only JSON: an array of "+n+" rounds, each an array of 4 objects {\"k\":\"Setup\" or \"Use case\",\"t\":short topic like \"Instagram\" or \"Tracking\",\"q\":question,\"o\":[4 options],\"a\":index 0-3 of the correct option,\"e\":explanation,\"f\":[2 short follow-up questions a learner might ask next]}.";
+    const r=await SAMPLE.json(prompt,{modelTier:"default"});
+    const ok=(Array.isArray(r)?r:[]).filter(d=>Array.isArray(d)&&d.length===4&&d.every(valid)).map(d=>d.map((q,i)=>({k:i%2?"Use case":"Setup",t:String(q.t||"Strategy"),q:q.q,o:q.o,a:q.a,e:q.e,f:(Array.isArray(q.f)?q.f:[]).map(String).slice(0,3)})));
+    if(!ok.length)throw new Error("empty");
+    out.push(...ok.slice(0,n));onProg(out.length);
+  }
+  return out;
+}
+$("learn").addEventListener("click",async()=>{
+  const b=$("learn");b.disabled=true;
+  const d0=dayNum(today()),pos=m(d0-cfg.start,cfg.P),target=cfg.P+16,need=target*3-pool().length;
+  try{
+    if(need>0){
+      if(!SAMPLE){$("lstat").textContent="New questions can't be written from here right now. Try again in a moment.";b.disabled=false;return}
+      $("lstat").textContent="Writing new questions: 0 of "+need+" rounds...";
+      const add=await gen(need,k=>$("lstat").textContent="Writing new questions: "+k+" of "+need+" rounds...");
+      cfg.extra=cfg.extra.concat(add);
+    }
+    cfg.P=target;cfg.start=d0-pos;await saveCfg();showCfg();render();
+    $("lstat").textContent="Added 16 days. Questions now loop every "+cfg.P+" days.";
+  }catch(e){$("lstat").textContent=e&&e.code==="rate_limited"?"Too many requests just now. Try again in a few minutes.":"Couldn't write new questions this time. Nothing changed, so try again.";}
+  b.disabled=false;
+});
+if(!store.cfgInit){cfg.start=cfg.start||dayNum(today());store.cfgInit=1;save();saveCfg()}
+vr=bestRound();showCfg();render();
+(async()=>{
+  try{SAMPLE=await window.claude?.use?.("sample");if(SAMPLE){try{WEB=!!(await SAMPLE.limits())?.webSearch}catch(e){}}}catch(e){}
+  try{const [db,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
+    if(db&&u){UID=await u.id();DB=db;const s=await DB.doc("data/users/"+UID+"/quizcfg").get();
+      if(s.exists){const v=s.data();const ex=JSON.parse(v.extra||"[]");if(v.P>=cfg.P||ex.length>=cfg.extra.length){cfg={P:v.P,start:v.start,extra:ex};try{localStorage.setItem("smq-cfg",JSON.stringify(cfg))}catch(e){}showCfg();render()}}
+      else if(!s.metadata?.fromCache)saveCfg();
+      const ls=await DB.collection("data/users/"+UID+"/lists/lessons").get();const byId=new Map(lessons.map(l=>[l.id,l]));
+      for(const dc of ls.docs){try{const l=JSON.parse(dc.data().j);const mine=byId.get(l.id);if(!mine||(l.upd||0)>(mine.upd||0))byId.set(l.id,l)}catch(e){}}
+      const local=[...byId.values()].filter(l=>!ls.docs.some(dc=>{try{return JSON.parse(dc.data().j).id===l.id}catch(e){return false}}));
+      lessons=[...byId.values()];saveLessonsLocal();for(const l of local)saveLesson(l);render();}
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
